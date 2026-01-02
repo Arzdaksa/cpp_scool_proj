@@ -1,0 +1,25 @@
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWW P1         WWWW        WWWWW         WWWWW        WWWWWWWWWW P1          WWW
+WWW Lives:     WWWW        W   W         W   W        WWWWWWWWWW Lives:      WWW
+WWW Inventory: WWWW        W   W         W   W        WWWWWWWWWW Inventory:  WWW
+WWWWWWWWWWWWWWWWWWW        W   W  <      W   W  <     WWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWW####                   W   W         W   W        W   W                   WW
+WWWW          WWWWW        W   W         W   W        W   W  <                WW
+WWWW          W   W        WWWWW         W   W        W   W                   WW
+WWWW          W   W####                  W   W        W   W  <            WWWWWW
+WWWW          W   W        WWWWW         W   W        W   W               WWWWWW
+WWWW          W   W        W   W         W   W        W   W                     
+WWWW          W   W        W   W         W   W        W   W                     
+WWWW          W   W <      W   W  <      W   W        W   W  <                  
+WWWW          W   W        W   W         W   W        W   W                     
+WWWW          W   W        W   W         W   W        W   W                     
+WWWW          W   W        W   W         WWWWW        W   W               WWWWWW
+WWWW          W   W        W   W####                  W   W  <            WWWWWW
+WWWW          W   W        W   W         WWWWW        W   W                   WW
+WWWW          W   W        W   W         W   W        W   W                   WW
+WWWW <        W   W        W   W         W   W        W   W                   WW
+WWWW     #    W   W        W   W  <      W   W  <     W   W  <            WWWWWW
+WWWW     #    W   W        W   W         W   W        W   W               WWWWWW
+WWWW     #    W   W        W   W         W   W        W   W               WWWWWW
+WWWW     #    W   W        W   W         W   W        W   W               WWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW

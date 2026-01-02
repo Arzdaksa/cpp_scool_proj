@@ -1,0 +1,25 @@
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW$WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+W                                                                              W
+W                                 Instructions                                 W
+W                                ~~~~~~~~~~~~~~                                W
+W                                                                              W
+W         Player1                                              Player2         W
+W        ~~~~~~~~~                                            ~~~~~~~~~        W
+W        Body: $                                              Body: &          W
+W        Keys: 'WDXASE'                                       Keys: 'ILMJKU'   W
+W                                                                              W
+W                                    Guide:                                    W
+W                                   ~~~~~~~~                                   W
+W   1) In order to win, the two players must play together                     W
+W   2) At any point you can press 'ESC' for Instructions or 'H' to reset game  W
+W   3) To break obstacles '*' you need to be charged by a spring               W
+W   4) To use a spring you need to fully charge it                             W
+W   5) To toggle a lever you need to move over the lever                       W
+W                                                                              W
+W                                    Chars:                                    W
+W                                   ~~~~~~~~                                   W
+W       Teleporter: '<'                        Lever: '\\' -> Off or '/' -> On W
+W       Obstacles to break: '*'                Door: Num of level is the door  W
+W                                                                              W
+W                                                                              W
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW

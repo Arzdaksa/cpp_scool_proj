@@ -1,0 +1,25 @@
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWW                       WWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWW P1          WW                                             WW P2          W
+WWW Lives:      WW                                             WW Lives:      W
+WWW Inventory:  WW                                             WW Inventory:  W
+WWWWWWWWWWWWWWWWWW                                             WWWWWWWWWWWWWWWW
+WW            WWWW                                             WWW           WW
+WW            WWWW                                                           WW
+WW            WWWW                                                           WW
+WWWWWWWWWWWWWWWWWW                                             WWW           WW
+WWWWWWWWWWWWWWWWWW                                             WWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWW                                             WWW           WW
+WW                                                                           WW
+WW                                                                           WW
+WW                             W     W                         WWW           WW
+WW                      WWWWWWWW     WWWWWWWWWWWWWW     WWW    WWWWWWWWWWWWWWWW
+WW                      W               W      WWWW      W    WW             WW
+WW                      W    WWWWWWWWWWWW   W  WWWWWW    W            W      WW
+WW                      W                   W            W    WW      WWWW WWWW
+WW                     WWWWWWWWWW    WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW      WW
+WW                     WW     W        W       WWWWWW                 WWWW   WW
+WW                     WW  W  W   WWWWWW       WWWWWW                 W      WW
+WW                     WW  W      W            WWWWWW                 W   WWWWW
+WW                     WW  WWWWWWWW    W       WWWWWW                 W      WW
+WW                     WW              W       WWWWWW                    W   WW
+WWWWWWWWWW     WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW      WWWWWWWWWWWWW
