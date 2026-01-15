@@ -12,11 +12,16 @@ using std::cout, std::endl, std::string, std::ifstream;
 
 class Screen {
 public:
-    enum { MAX_X = 80, MAX_Y = 25, LEVELS = 6};
-
+    enum { MAX_X = 80, MAX_Y = 25, LEVELS = 6, RIDDLES = 2};
     int curr_lvl = 0;
-
     char screen[LEVELS + 1][MAX_Y][MAX_X + 1];
+    string riddles[RIDDLES];
+
+    Screen() {
+        initScreen_fromFile();
+        initRiddles_fromFile();
+    }
+
 
     void initScreen_fromFile() {
         string fileNames[LEVELS] = {
@@ -53,10 +58,11 @@ public:
         }
     }
 
-public:
-
-    Screen() {
-        initScreen_fromFile();
+    //riddles related
+    void initRiddles_fromFile();
+    const char* get_riddle(int index)
+    {
+        return riddles[index].c_str();
     }
 
     //print specifice level

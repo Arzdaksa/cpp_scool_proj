@@ -1,0 +1,126 @@
+# ADV-WORLD FILE FORMATS DOCUMENTATION
+This document describes the file formats used by the adv-world game for recording and playback.
+
+## adv-world.steps file format
+* Purpose:
+Records the minimal information needed to replay a game session exactly. This file contains only input events and timing information.
+
+* Format:
+The file is a plain text file with the following structure:
+- comment lines starts with #
+- SCREENS <count> <file1> <file2> ... <fileN>
+- SEED <random_seed>
+- CYCLE KEY
+- <cycle1> <key1>
+- <cycle2> <key2>
+...
+
+
+* Fields Description:
+- SCREENS - holds all fiels used in the game session
+- SEED - random seed used in the game session
+- CYCLE - game cycle number when the input occurred
+- KEY - single character key that was pressed
+
+* Example:
+----------------------
+# adv-world game recording
+SCREENS 6 adv-world_00.txt adv-world_01.txt adv-world_02.txt adv-world_03.txt adv-world_04.txt adv-world_05.txt
+SEED 0
+# CYCLE KEY
+0 1
+152 w
+167 d
+189 w
+245 d
+----------------------
+
+* Notes:
+- Only key presses are recorded, NOT player positions or game state
+- The game state can be reconstructed by replaying these inputs
+- Cycle numbers are used to maintain exact timing between inputs
+
+_____________________________________________________________________________________
+## adv-world.result file format
+* Purpose:
+Records observable game events for validation and testing. This allows automated comparison between expected and actual game behavior.
+
+* Format:
+The file is a plain text file with event records:
+
+- comment lines starts with #
+- SCREEN <cycle> <level>
+- LIFE <player> <cycle> BEFORE <prev_lives> AFTER <curr_lives>
+- RIDDLE <cycle> <index> "<question>" <answer> <CORRECT|INCORRECT>
+- END <cycle> SCORE <score>
+
+* Event Types:
+- SCREEN - Screen/Level Transition
+Records when the game moves to a new level.
+
+Format: `SCREEN <cycle> <level>`
+- cycle - game cycle when transition occurred
+- level - new level number (1, 2, 3...)
+
+* Example:
+-----------
+SCREEN 0 1
+SCREEN 523 2
+SCREEN 1048 3
+-----------
+
+- LIFE - Player Life Loss
+Records when a player loses a life.
+
+Format: `LIFE <player> <cycle> BEFORE <prev_lives> AFTER <curr_lives>`
+- player - P1 or P2
+- cycle - game cycle when life was lost
+- prev_lives - lives before the event
+- curr_lives - lives after the event
+
+* Example:
+-----------
+LIFE P1 342 BEFORE 3 AFTER 2
+LIFE P2 567 BEFORE 3 AFTER 2
+-----------
+
+- RIDDLE - Riddle Events
+Records when a riddle is presented and answered.
+
+Format: `RIDDLE <cycle> <index> "<question>" <answer> <CORRECT|INCORRECT>`
+- cycle - game cycle when riddle was triggered
+- index - riddle index from riddles.txt (0 or 1 in this game)
+- question - full question text (in quotes, may contain \n for newlines)
+- answer - numeric answer provided
+- CORRECT|INCORRECT - whether the answer was correct
+
+* Example:
+-----------
+RIDDLE 234 0 "How many answers does\n|x| < 3 have?" 5 CORRECT
+RIDDLE 456 1 "How many continents are there\non Earth?" 7 CORRECT
+-----------
+
+- END - Game Termination
+Records when the game ends.
+
+Format: `END <cycle> SCORE <score>`
+- cycle - game cycle when game ended
+- score - final score (currently always 0 as scoring not implemented)
+
+* Example:
+-----------
+END 1523 SCORE 0
+-----------
+
+
+### Complete Example
+-----------
+# adv-world game result log
+SCREEN 0 1
+LIFE P1 342 BEFORE 3 AFTER 2
+SCREEN 523 2
+RIDDLE 234 0 "How many answers does\n|x| < 3 have?" 5 CORRECT
+RIDDLE 456 1 "How many continents are there\non Earth?" 7 CORRECT
+SCREEN 789 3
+END 1523 SCORE 0
+-----------

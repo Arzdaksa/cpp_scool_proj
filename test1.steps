@@ -1,0 +1,28 @@
+# adv-world game recording - Test Case 1: Simple Level 1 Playthrough
+SCREENS 6 adv-world_00.txt adv-world_01.txt adv-world_02.txt adv-world_03.txt adv-world_04.txt adv-world_05.txt
+SEED 0
+# CYCLE KEY
+# Start game - select option 1 from menu
+0 1
+# Player 1 movements - navigate level 1
+50 w
+55 w
+60 w
+70 d
+75 d
+80 d
+90 x
+95 x
+# Player 2 movements
+110 i
+115 i
+120 l
+130 m
+# More coordinated movements to complete level
+150 w
+160 d
+170 w
+180 d
+200 a
+210 s
+220 e

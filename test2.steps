@@ -1,0 +1,22 @@
+# adv-world game recording - Test Case 2: Level 2 with Riddles
+SCREENS 6 adv-world_00.txt adv-world_01.txt adv-world_02.txt adv-world_03.txt adv-world_04.txt adv-world_05.txt
+SEED 0
+# CYCLE KEY
+0 1
+# Navigate to first riddle
+80 w
+90 w
+100 w
+# Pick up torch
+120 i
+# Activate riddle
+140 w
+# Toggle switches to answer 5
+160 a
+170 a
+# Navigate to second riddle
+200 l
+210 l
+# Toggle switches to answer 7
+230 a
+240 a

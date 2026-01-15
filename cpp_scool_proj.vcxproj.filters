@@ -76,5 +76,6 @@
     <Text Include="adv-world_03.txt" />
     <Text Include="adv-world_04.txt" />
     <Text Include="adv-world_05.txt" />
+    <Text Include="riddles.txt" />
   </ItemGroup>
 </Project>

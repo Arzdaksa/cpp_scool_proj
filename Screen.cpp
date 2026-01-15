@@ -76,3 +76,22 @@ char Screen::show_pause() const
 
 	return 0;
 }
+
+void Screen::initRiddles_fromFile()
+{
+	ifstream inFile("riddles.txt");
+
+	if (!inFile) {
+		cout << "Failed to open file: riddles.txt" << endl;
+		return;
+	}
+
+	string line;
+	int i = 0;
+	while (i < RIDDLES && getline(inFile, line)) {
+		riddles[i] = line;
+		i++;
+	}
+
+	inFile.close();
+}

@@ -1,0 +1,21 @@
+# adv-world game recording - Test Case 3: Level 3 with Teleports and Springs
+SCREENS 6 adv-world_00.txt adv-world_01.txt adv-world_02.txt adv-world_03.txt adv-world_04.txt adv-world_05.txt
+SEED 0
+# CYCLE KEY
+0 1
+# Navigate level 3 with teleporters
+60 a
+70 a
+# Use spring
+90 w
+100 w
+110 w
+# Teleport
+130 a
+# Player 2 actions
+150 j
+160 j
+# Collect keys and finish
+180 w
+190 d
+200 d

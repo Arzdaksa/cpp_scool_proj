@@ -1,0 +1,5 @@
+# adv-world game result log - Test Case 2
+SCREEN 0 2
+RIDDLE 140 0 "How many answers does\n|x| < 3 have?" 5 CORRECT
+RIDDLE 230 1 "How many continents are there\non Earth?" 7 CORRECT
+END 300 SCORE 0

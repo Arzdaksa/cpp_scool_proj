@@ -1,0 +1,12 @@
+Bonus
+in this project we made a bous element for the game
+the bonus is Teleporters
+char: '<'
+
+Mechanics:
+Every two teleporters in game are linked together,
+when a player enters a teleporter he is teleported
+to a designated teleporter.
+This mechanic must be used in game level 3.
+
+Enjoy

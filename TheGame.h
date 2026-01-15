@@ -1,42 +1,61 @@
 #pragma once
-#include "Screen.h"
+#include "Lever.h"
 #include "Player.h"
 #include "Point.h"
+#include "Screen.h"
 #include "Teleport.h"
-#include "Lever.h"
 
-#include <vector>
 #include "Bomb.h"
+#include <vector>
 
-class TheGame
-{
-	Screen main_screen;
-	Player p1, p2;
-	int game_level;
-	std::vector<Bomb> activeBombs;
-	
-	void handleExplosion(Point center);
+// Forward declaration of GameMode (defined in Main.cpp)
+enum GameMode { MODE_NORMAL, MODE_SAVE, MODE_LOAD, MODE_LOAD_SILENT };
 
+#include "ResultValidator.h"
+
+class TheGame {
+  Screen main_screen;
+  int game_level;
+  GameMode game_mode;
+  int game_cycle;
+  int game_score;
+  int p1_prev_lives;
+  int p2_prev_lives;
+  Player p1, p2;
+  std::vector<Bomb> activeBombs;
+
+  void handleExplosion(Point center);
+
+  // Recording/Playback infrastructure
+  ResultValidator validator;
 
 public:
-	TheGame() : main_screen(),
-		game_level(0),
-		p1(game_level, main_screen, '$', "wdxase"),
-		p2(game_level, main_screen, '&', "ilmjko") {}
+  TheGame(GameMode mode = MODE_NORMAL)
+      : main_screen(), game_level(0), game_mode(mode), game_cycle(0),
+        game_score(0), p1_prev_lives(3), p2_prev_lives(3),
+        p1(game_level, main_screen, '$', "wdxase"),
+        p2(game_level, main_screen, '&', "ilmjko") {}
 
-	void init();
-	void run();
+  void init();
+  void run();
 
 private:
-	bool game_engine();
-	bool game_engine_lvl1();
-	bool game_engine_lvl2();
-	bool game_engine_lvl3();
+  bool game_engine();
+  bool game_engine_lvl1();
+  bool game_engine_lvl2();
+  bool game_engine_lvl3();
 
-	void spring_logic(Player& pl);
-	void torchAndSum_logic(Player& p, Lever& lev, int& sum, int value, int leverS_index);
+  void spring_logic(Player &pl);
+  void torchAndSum_logic(Player &p, Lever &lev, int &sum, int value,
+                         int leverS_index);
 
-	void check_teleporter(Player& p);
+  void check_teleporter(Player &p);
 
-	void printPlayers_data(Player& p1, Player& p2);
+  void printPlayers_data(Player &p1, Player &p2);
+
+  // Recording/Playback methods
+  void recordStep(int cycle, char key);
+  void recordResult(const char *resultLine);
+  bool loadNextStep(int &cycle, char &key);
+  void closeFiles();
 };

@@ -32,16 +32,36 @@ void Line::print_string_line(const char* p_str)
 	while (p_str[index_main] != '\0')
 	{
 		char currCh = p_str[index_main];
+		char nextCh = p_str[index_main + 1];
+
 		start.set_cord(from_x + index_x, from_y + index_y);
 
-		while (main_screen.isWall(start) || currCh == '\n')
+		bool isNewline = (currCh == '\\' && nextCh == 'n');
+
+		while (main_screen.isWall(start) || isNewline)
 		{
 			++index_y;
 			index_x = 0;
-			++index_main;
+
+			if (isNewline)
+			{
+				index_main += 2;
+			}
+			else
+			{
+				++index_main;
+			}
+			
+			if (p_str[index_main] == '\0') break;
+
 			start.set_cord(from_x + index_x, from_y + index_y);
+			
 			currCh = p_str[index_main];
+			nextCh = p_str[index_main + 1];
+			isNewline = (currCh == '\\' && nextCh == 'n');
 		}
+
+		if (p_str[index_main] == '\0') break;
 
 		main_screen.changeCharAt(start, currCh);
 		start.draw(currCh);

@@ -5,8 +5,6 @@ VisualStudioVersion = 17.11.35222.181
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cpp_scool_proj", "cpp_scool_proj.vcxproj", "{CB4CADEC-1B76-4DE7-823A-6D6F44B302B8}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Snake", "..\..\..\Downloads\SnakeWithKeyboardAndWalls\SnakeWithKeyboardAndWalls\Snake.vcxproj", "{330FF1D3-3E8E-4403-B423-FE571131A6B6}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -23,14 +21,6 @@ Global
 		{CB4CADEC-1B76-4DE7-823A-6D6F44B302B8}.Release|x64.Build.0 = Release|x64
 		{CB4CADEC-1B76-4DE7-823A-6D6F44B302B8}.Release|x86.ActiveCfg = Release|Win32
 		{CB4CADEC-1B76-4DE7-823A-6D6F44B302B8}.Release|x86.Build.0 = Release|Win32
-		{330FF1D3-3E8E-4403-B423-FE571131A6B6}.Debug|x64.ActiveCfg = Debug|x64
-		{330FF1D3-3E8E-4403-B423-FE571131A6B6}.Debug|x64.Build.0 = Debug|x64
-		{330FF1D3-3E8E-4403-B423-FE571131A6B6}.Debug|x86.ActiveCfg = Debug|Win32
-		{330FF1D3-3E8E-4403-B423-FE571131A6B6}.Debug|x86.Build.0 = Debug|Win32
-		{330FF1D3-3E8E-4403-B423-FE571131A6B6}.Release|x64.ActiveCfg = Release|x64
-		{330FF1D3-3E8E-4403-B423-FE571131A6B6}.Release|x64.Build.0 = Release|x64
-		{330FF1D3-3E8E-4403-B423-FE571131A6B6}.Release|x86.ActiveCfg = Release|Win32
-		{330FF1D3-3E8E-4403-B423-FE571131A6B6}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
