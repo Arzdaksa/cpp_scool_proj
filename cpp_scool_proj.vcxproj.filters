@@ -39,6 +39,9 @@
     <ClCompile Include="Line.cpp">
       <Filter>Resource Files</Filter>
     </ClCompile>
+    <ClCompile Include="ResultValidator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Screen.h">
@@ -68,6 +71,9 @@
     <ClInclude Include="Bomb.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ResultValidator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="adv-world_00.txt" />
@@ -77,5 +83,16 @@
     <Text Include="adv-world_04.txt" />
     <Text Include="adv-world_05.txt" />
     <Text Include="riddles.txt" />
+    <Text Include="ReadMe.txt" />
+    <Text Include="files_format.txt" />
+    <Text Include="bonus.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="test1.result" />
+    <None Include="test1.steps" />
+    <None Include="test2.result" />
+    <None Include="test2.steps" />
+    <None Include="test3.result" />
+    <None Include="test3.steps" />
   </ItemGroup>
 </Project>

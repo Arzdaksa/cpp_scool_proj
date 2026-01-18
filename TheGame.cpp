@@ -1,3 +1,4 @@
+#define _CRT_SECURE_NO_WARNINGS
 #include "TheGame.h"
 #include "Bomb.h"
 #include "Lever.h"
@@ -22,8 +23,8 @@ static FILE *resultCompareFile = nullptr;
 
 void TheGame::init() {
   if (game_mode == MODE_SAVE) {
-    stepsFile = fopen("adv-world.steps", "w");
-    resultFile = fopen("adv-world.result", "w");
+    stepsFile = fopen(stepsFile_name, "w");
+    resultFile = fopen(resultFile_name, "w");
 
     if (stepsFile) {
       fprintf(stepsFile, "# adv-world game recording\n");
@@ -35,17 +36,20 @@ void TheGame::init() {
     }
 
     if (resultFile) {
-      fprintf(resultFile, "# adv-world game result log\n");
+      fprintf(resultFile, "# %s game result log\n", resultFile_name);
     }
-  } else if (game_mode == MODE_LOAD || game_mode == MODE_LOAD_SILENT) {
-    stepsPlaybackFile = fopen("adv-world.steps", "r");
-    if (!stepsPlaybackFile) {
-      printf("Error: Could not open adv-world.steps for playback\n");
+  }
+  else if (game_mode == MODE_LOAD || game_mode == MODE_LOAD_SILENT){
+    stepsPlaybackFile = fopen(stepsFile_name, "r");
+
+    if (!stepsPlaybackFile)
+    {
+      printf("Error: Could not open %s for playback\n", stepsFile_name);
       return;
     }
 
     if (game_mode == MODE_LOAD_SILENT) {
-      if (!validator.loadFromFile("adv-world.result")) {
+      if (!validator.loadFromFile(resultFile_name)) {
         validator.printResult();
         return;
       }
@@ -80,172 +84,204 @@ void TheGame::init() {
 }
 
 void TheGame::run() {
-  while (game_level < main_screen.LEVELS) {
-    if (game_level == 0 || game_level == 4)
-      return;
+    char key = 0;
+    char subKey = 0;
+    int stepCycle = 0;
+    int newLevelCycle = 0;
+    while (game_level < main_screen.LEVELS) {
+        if (game_level == 0 || game_level == 4)
+            return;
 
-    p1.update_lvl(game_level);
-    p2.update_lvl(game_level);
-    main_screen.update_curr_lvl(game_level);
+        p1.update_lvl(game_level);
+        p2.update_lvl(game_level);
+        main_screen.update_curr_lvl(game_level);
 
-    if (game_mode != MODE_LOAD_SILENT) {
-      main_screen.draw(game_level);
-    }
+        // Record start cycle for current level
+        level_start_cycle = game_cycle;
+        bool newLevelFlag = true;
 
-    switch (game_level) {
-    case (1):
-      p1.set_position(12, 24);
-      p2.set_position(63, 24);
-      break;
-    case (2):
-      p1.set_position(12, 24);
-      p2.set_position(63, 24);
-      break;
-    case (3):
-      p1.set_position(76, 6);
-      p2.set_position(76, 18);
-      break;
-    default:
-      break;
-    }
+        if (game_mode != MODE_LOAD_SILENT) {
+            main_screen.draw(game_level);
+        }
+
+        switch (game_level) {
+        case (1):
+            p1.set_position(12, 24);
+            p2.set_position(63, 24);
+            break;
+        case (2):
+            p1.set_position(12, 24);
+            p2.set_position(63, 24);
+            break;
+        case (3):
+            p1.set_position(76, 6);
+            p2.set_position(76, 18);
+            break;
+        default:
+            break;
+        }
 
     // Record initial screen event
     char result[256];
     sprintf(result, "SCREEN %d %d", game_cycle, game_level);
     if (game_mode == MODE_SAVE) {
-      recordResult(result);
-    } else if (game_mode == MODE_LOAD_SILENT) {
-      validator.checkEvent(result);
+        recordResult(result);
+    }
+    else if (game_mode == MODE_LOAD_SILENT) {
+        validator.checkEvent(result);
     }
 
     while (true) {
-      if (game_mode != MODE_LOAD_SILENT) {
+        if (game_mode != MODE_LOAD_SILENT) {
         printPlayers_data(p1, p2);
-      }
-
-      char key = 0;
-      bool hasInput = false;
-
-      if (game_mode == MODE_LOAD || game_mode == MODE_LOAD_SILENT) {
-        int stepCycle;
-        if (loadNextStep(stepCycle, key)) {
-          while (game_cycle < stepCycle) {
-            game_cycle++;
-            if (game_mode != MODE_LOAD_SILENT)
-              Sleep(1);
-          }
-          hasInput = true;
-        } else {
-          break;
         }
-      } else if (_kbhit()) {
-        key = _getch();
-        hasInput = true;
 
-        if (game_mode == MODE_SAVE) {
-          recordStep(game_cycle, key);
-        }
-      }
-
-      if (hasInput) {
-        if (key == Keys::ESC) {
-          if (game_mode != MODE_LOAD && game_mode != MODE_LOAD_SILENT) {
-            char menuKey = main_screen.show_pause();
-            if (std::toupper(menuKey) == 'H') {
-              game_level = 0;
-              break;
-            } else {
-              main_screen.draw(game_level);
+        //if game in load mode, get key from file
+        if (game_mode == MODE_LOAD || game_mode == MODE_LOAD_SILENT) {
+            if (game_cycle > stepCycle) {
+                if (!loadNextStep(stepCycle, subKey)) {
+                    game_mode = MODE_NORMAL;
+                }
             }
-          }
-        } else {
-          Point d1 = p1.handle_key_pressed(key);
-          Point d2 = p2.handle_key_pressed(key);
+        }
+        //else if not in load mode, get input from user
+        else if (_kbhit()) {
+            key = _getch();
 
-          if (d1.getX() != 0 && main_screen.getCharAt(d1) == 'B')
+            if (game_mode == MODE_SAVE) {
+                recordStep(game_cycle, key);
+            }
+        }
+
+        if (game_cycle == stepCycle)
+            key = subKey;
+      
+        if (newLevelFlag || newLevelCycle == stepCycle)
+        {
+            key = 0;
+            newLevelFlag = false;
+        }
+
+            //handle key input, either from file or from user
+        if (key == Keys::ESC) {
+            if (game_mode != MODE_LOAD && game_mode != MODE_LOAD_SILENT) {
+                char menuKey = main_screen.show_pause();
+                if (std::toupper(menuKey) == 'H') {
+                    game_level = 0;
+                    break;
+                } else {
+                    main_screen.draw(game_level);
+                }
+            }
+        } else {
+            bool noKeyFlag = false;
+            if (key == 0)
+                noKeyFlag = true;
+
+            if (noKeyFlag)
+                key = p1.getStay();
+            Point d1 = p1.handle_key_pressed(key);
+
+            if (noKeyFlag)
+                key = p2.getStay();
+            Point d2 = p2.handle_key_pressed(key);
+
+            if (d1.getX() != 0 && main_screen.getCharAt(d1) == 'B')
             activeBombs.push_back(Bomb(main_screen, d1.getX(), d1.getY()));
 
-          if (d2.getX() != 0 && main_screen.getCharAt(d2) == 'B')
+            if (d2.getX() != 0 && main_screen.getCharAt(d2) == 'B')
             activeBombs.push_back(Bomb(main_screen, d2.getX(), d2.getY()));
         }
 
         if (p1.getLives() <= 0 || p2.getLives() <= 0) {
-          game_level = 0;
-          break;
+            game_level = 0;
+            break;
         }
-      }
+      
 
-      for (size_t i = 0; i < activeBombs.size();) {
-        bool exploded = activeBombs[i].tick();
-        if (exploded) {
-          handleExplosion(activeBombs[i].getPosition());
-          activeBombs.erase(activeBombs.begin() + i);
-        } else {
-          i++;
+        for (size_t i = 0; i < activeBombs.size();) {
+            bool exploded = activeBombs[i].tick();
+            if (exploded) {
+                handleExplosion(activeBombs[i].getPosition());
+                activeBombs.erase(activeBombs.begin() + i);
+            } else {
+                i++;
+            }
         }
-      }
 
-      p1.move();
-      p2.move();
+        p1.move();
+        p2.move();
 
-      if (p1.get_position() == p2.get_position()) {
-        if (p1.isUnderSpringEffect()) {
-          p2.setSpringState(p1.getSpringSpeed(), p1.getSpringDuration(),
-                            p1.getSpringDir());
-        } else if (p2.isUnderSpringEffect()) {
-          p1.setSpringState(p2.getSpringSpeed(), p2.getSpringDuration(),
-                            p2.getSpringDir());
+        if (p1.get_position() == p2.get_position()) {
+            if (p1.isUnderSpringEffect()) {
+                p2.setSpringState(p1.getSpringSpeed(), p1.getSpringDuration(),
+                                p1.getSpringDir());
+            } else if (p2.isUnderSpringEffect()) {
+                p1.setSpringState(p2.getSpringSpeed(), p2.getSpringDuration(),
+                                p2.getSpringDir());
+            }
         }
-      }
 
-      game_cycle++;
+        game_cycle++;
 
-      // Check life loss after cycle increment
-      if (p1.getLives() < p1_prev_lives) {
-        char result[256];
-        sprintf(result, "LIFE P1 %d BEFORE %d AFTER %d", game_cycle,
-                p1_prev_lives, p1.getLives());
-        if (game_mode == MODE_SAVE) {
-          recordResult(result);
-        } else if (game_mode == MODE_LOAD_SILENT) {
-          validator.checkEvent(result);
+        // Check life loss after cycle increment
+        if (p1.getLives() < p1_prev_lives) {
+            char result[256];
+            sprintf(result, "LIFE P1 %d BEFORE %d AFTER %d", game_cycle,
+                    p1_prev_lives, p1.getLives());
+            if (game_mode == MODE_SAVE) {
+                recordResult(result);
+            } else if (game_mode == MODE_LOAD_SILENT) {
+                validator.checkEvent(result);
+            }
+            p1_prev_lives = p1.getLives();
         }
-        p1_prev_lives = p1.getLives();
-      }
-      if (p2.getLives() < p2_prev_lives) {
-        char result[256];
-        sprintf(result, "LIFE P2 %d BEFORE %d AFTER %d", game_cycle,
-                p2_prev_lives, p2.getLives());
-        if (game_mode == MODE_SAVE) {
-          recordResult(result);
-        } else if (game_mode == MODE_LOAD_SILENT) {
-          validator.checkEvent(result);
+        if (p2.getLives() < p2_prev_lives) {
+            char result[256];
+            sprintf(result, "LIFE P2 %d BEFORE %d AFTER %d", game_cycle,
+                    p2_prev_lives, p2.getLives());
+            if (game_mode == MODE_SAVE) {
+                recordResult(result);
+            } else if (game_mode == MODE_LOAD_SILENT) {
+                validator.checkEvent(result);
+            }
+            p2_prev_lives = p2.getLives();
         }
-        p2_prev_lives = p2.getLives();
-      }
 
-      if (game_mode != MODE_LOAD_SILENT)
+        if (game_mode != MODE_LOAD_SILENT)
         Sleep(120);
 
-      bool res = game_engine();
-      if (res) {
-        game_level++;
+        bool res = game_engine();
+        if (res) {
+            // Calculate and award score based on level duration
+            int level_cycles = game_cycle - level_start_cycle;
+            int level_score = calculateLevelScore(level_cycles);
+            game_score += level_score;
 
-        char result[256];
-        sprintf(result, "SCREEN %d %d", game_cycle, game_level);
-        if (game_mode == MODE_SAVE) {
-          recordResult(result);
-        } else if (game_mode == MODE_LOAD_SILENT) {
-          validator.checkEvent(result);
+            game_level++;
+        
+            if (game_mode == MODE_SAVE) {
+                recordStep(game_cycle, p1.getStay());
+                recordStep(game_cycle, p2.getStay());
+            }
+
+            char result[256];
+            sprintf(result, "SCREEN %d %d", game_cycle, game_level);
+            if (game_mode == MODE_SAVE) {
+                recordResult(result);
+            } else if (game_mode == MODE_LOAD_SILENT) {
+                validator.checkEvent(result);
+            }
+
+            break;
         }
-
-        break;
-      }
     }
 
     p1.update_inventory(' ');
     p2.update_inventory(' ');
     level_done = 0;
+    key = 0;
+    newLevelCycle = game_cycle;
     firstRun = true;
     for (int l = 0; l < LEVER_NUM; l++)
       leversState[l] = 0;
@@ -790,5 +826,23 @@ void TheGame::closeFiles() {
   if (resultCompareFile) {
     fclose(resultCompareFile);
     resultCompareFile = nullptr;
+  }
+}
+
+int TheGame::calculateLevelScore(int level_cycles) {
+  const int MAX_LEVEL_SCORE = 500;
+  const int MIN_LEVEL_SCORE = 50;
+  const int TARGET_CYCLES = 300;
+  const int MAX_CYCLES = 1200;
+
+  if (level_cycles <= TARGET_CYCLES) {
+    return MAX_LEVEL_SCORE;
+  } else if (level_cycles >= MAX_CYCLES) {
+    return MIN_LEVEL_SCORE;
+  } else {
+    // Linear interpolation
+    double slope = (double)(MIN_LEVEL_SCORE - MAX_LEVEL_SCORE) /
+                   (MAX_CYCLES - TARGET_CYCLES);
+    return MAX_LEVEL_SCORE + (int)(slope * (level_cycles - TARGET_CYCLES));
   }
 }

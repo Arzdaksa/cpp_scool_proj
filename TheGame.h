@@ -18,6 +18,7 @@ class TheGame {
   int game_level;
   GameMode game_mode;
   int game_cycle;
+  int level_start_cycle; // Tracks when the current level started
   int game_score;
   int p1_prev_lives;
   int p2_prev_lives;
@@ -25,6 +26,11 @@ class TheGame {
   std::vector<Bomb> activeBombs;
 
   void handleExplosion(Point center);
+  int calculateLevelScore(int level_cycles);
+
+  //file name that user want to play by
+  const char* stepsFile_name = "test1.steps";
+  const char* resultFile_name = "test1.result";
 
   // Recording/Playback infrastructure
   ResultValidator validator;

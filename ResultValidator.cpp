@@ -1,64 +1,58 @@
+#define _CRT_SECURE_NO_WARNINGS
 #include "ResultValidator.h"
 #include <cstdio>
 #include <cstring>
 
-ResultValidator::ResultValidator() {
-  total_events = 0;
-  current_index = 0;
-  failed = false;
-  error_msg[0] = '\0';
-}
-
 bool ResultValidator::loadFromFile(const char *filename) {
-  FILE *f = fopen(filename, "r");
-  if (!f) {
-    strcpy(error_msg, "Could not open adv-world.result");
-    failed = true;
-    return false;
-  }
-
-  char line[512];
-  total_events = 0;
-
-  while (fgets(line, sizeof(line), f) && total_events < 100) {
-    if (line[0] == '#' || line[0] == '\n' || line[0] == '\r')
-      continue;
-
-    // Strip trailing newlines
-    int len = strlen(line);
-    while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r')) {
-      line[len - 1] = '\0';
-      len--;
+    FILE *f = fopen(filename, "r");
+    if (!f) {
+        strcpy(error_msg, "Could not open file.result");
+        failed = true;
+        return false;
     }
 
-    if (len == 0)
-      continue;
+    char line[512];
+    total_events = 0;
 
-    strcpy(expected[total_events].line, line);
+    while (fgets(line, sizeof(line), f) && total_events < 100) {
+        if (line[0] == '#' || line[0] == '\n' || line[0] == '\r')
+            continue;
 
-    // Parse type and cycle based on event format
-    char type[32];
-    sscanf(line, "%s", type);
-    strcpy(expected[total_events].type, type);
+        // Strip trailing newlines
+        int len = strlen(line);
+        while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r')) {
+            line[len - 1] = '\0';
+            len--;
+        }
 
-    // Different formats have cycle in different positions
-    if (strcmp(type, "LIFE") == 0) {
-      // LIFE P1 342 BEFORE 3 AFTER 2
-      char player[8];
-      sscanf(line, "%*s %s %d", player, &expected[total_events].cycle);
-    } else if (strcmp(type, "SCREEN") == 0 || strcmp(type, "RIDDLE") == 0 ||
-               strcmp(type, "END") == 0) {
-      // SCREEN 100 2
-      // RIDDLE 234 0 "text" 5 CORRECT
-      // END 1523 SCORE 0
-      sscanf(line, "%*s %d", &expected[total_events].cycle);
+        if (len == 0)
+            continue;
+
+        strcpy(expected[total_events].line, line);
+
+        // Parse type and cycle based on event format
+        char type[32];
+        sscanf(line, "%s", type);
+        strcpy(expected[total_events].type, type);
+
+        // Different formats have cycle in different positions
+        if (strcmp(type, "LIFE") == 0) {
+            // LIFE P1 342 BEFORE 3 AFTER 2
+            char player[8];
+            sscanf(line, "%*s %s %d", player, &expected[total_events].cycle);
+        } else if (strcmp(type, "SCREEN") == 0 || strcmp(type, "RIDDLE") == 0 ||
+                    strcmp(type, "END") == 0) {
+            // SCREEN 100 2
+            // RIDDLE 234 0 "text" 5 CORRECT
+            // END 1523 SCORE 0
+            sscanf(line, "%*s %d", &expected[total_events].cycle);
+        }
+
+        total_events++;
     }
 
-    total_events++;
-  }
-
-  fclose(f);
-  return true;
+    fclose(f);
+    return true;
 }
 
 void ResultValidator::checkEvent(const char *actual) {

@@ -40,6 +40,10 @@ public:
 	Direction get_lastDir() const;
 	char getLastChar() const { return last_char; } // Added getter
 	int getLives() const;
+	char getStay() const //get the char for STAY direction
+	{
+		return keys[NUM_OF_KEYS - 2];
+	}
 
 	// Setters
 	void set_position(int _x, int _y);

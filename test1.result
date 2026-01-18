@@ -1,3 +1,8 @@
-# adv-world game result log - Test Case 1
+# test1.result game result log
 SCREEN 0 1
-END 250 SCORE 0
+SCREEN 503 2
+SCREEN 503 2
+RIDDLE 711 0 "How many answers does\n|x| < 3 have?" 5 CORRECT
+RIDDLE 846 1 "How many continents are there\non Earth?" 7 CORRECT
+SCREEN 892 3
+SCREEN 892 3

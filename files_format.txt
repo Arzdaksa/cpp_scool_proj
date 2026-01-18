@@ -1,6 +1,10 @@
 # ADV-WORLD FILE FORMATS DOCUMENTATION
 This document describes the file formats used by the adv-world game for recording and playback.
 
+*IMPORTANT*: to change the file in LOAD game mode, go to TheGame.h and change the file name
+	for example if you want to load test2.steps, change steptFileName to "test2.steps"
+	and change the resultFileName to "test2.result" or name of file you want to write results to.
+
 ## adv-world.steps file format
 * Purpose:
 Records the minimal information needed to replay a game session exactly. This file contains only input events and timing information.
@@ -11,8 +15,8 @@ The file is a plain text file with the following structure:
 - SCREENS <count> <file1> <file2> ... <fileN>
 - SEED <random_seed>
 - CYCLE KEY
-- <cycle1> <key1>
-- <cycle2> <key2>
+- <cycle number> <key1>
+- <cycle number> <key2>
 ...
 
 
